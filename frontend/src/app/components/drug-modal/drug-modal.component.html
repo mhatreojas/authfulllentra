@@ -1,0 +1,64 @@
+<div class="modal-overlay" *ngIf="isVisible" (click)="onBackdropClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ isEditMode ? 'Edit Drug' : 'Add New Drug' }}</h2>
+      <button class="btn-close" (click)="onClose()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" x2="6" y1="6" y2="18"/>
+          <line x1="6" x2="18" y1="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <form [formGroup]="drugForm" (ngSubmit)="onSubmit()" class="modal-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="drugName">Drug Name *</label>
+          <input type="text" id="drugName" formControlName="drugName" placeholder="e.g., Paracetamol" />
+          <div class="field-error" *ngIf="drugForm.get('drugName')?.touched && drugForm.get('drugName')?.invalid">
+            Drug name is required (min 2 chars).
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="genericName">Generic Name *</label>
+          <input type="text" id="genericName" formControlName="genericName" placeholder="e.g., Acetaminophen" />
+          <div class="field-error" *ngIf="drugForm.get('genericName')?.touched && drugForm.get('genericName')?.invalid">
+            Generic name is required (min 2 chars).
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" formControlName="category">
+            <option value="" disabled>Select category</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+          <div class="field-error" *ngIf="drugForm.get('category')?.touched && drugForm.get('category')?.invalid">
+            Category is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="route">Route of Administration *</label>
+          <select id="route" formControlName="routeOfAdministration">
+            <option value="" disabled>Select route</option>
+            <option *ngFor="let r of routes" [value]="r">{{ r }}</option>
+          </select>
+          <div class="field-error" *ngIf="drugForm.get('routeOfAdministration')?.touched && drugForm.get('routeOfAdministration')?.invalid">
+            Route is required.
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" (click)="onClose()">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="!drugForm.valid">
+          {{ isEditMode ? 'Update Drug' : 'Add Drug' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
